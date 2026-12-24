@@ -1,3 +1,4 @@
+import { ShareButton } from './components/ShareButton';
 import { Footer } from './components/Footer';
 import { useMemo, useRef, useState } from 'react';
 import {
@@ -523,9 +524,10 @@ export default function App() {
           </div>
 
           {/* Coluna do Cartão de Resultado (sticky no desktop) */}
-          <div ref={resultRef} className="lg:sticky lg:top-20 lg:col-span-5">
-            <ResultCard form={form} result={result} onReset={handleReset} />
-          </div>
+       <div ref={resultRef} className="lg:sticky lg:top-20 lg:col-span-5">
+         <ResultCard form={form} result={result} onReset={handleReset} />
+         <ShareButton />
+       </div>
         </div>
       </main>
 
