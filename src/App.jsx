@@ -1,3 +1,4 @@
+import { Footer } from './components/Footer';
 import { useMemo, useRef, useState } from 'react';
 import {
   Check,
@@ -535,6 +536,8 @@ export default function App() {
           <strong>WHO CVD Risk Charts 2019</strong> (Região América Latina Tropical / Brasil). Ferramenta de apoio à decisão clínica — não substitui o julgamento profissional individualizado.
         </div>
       </footer>
+
+      <Footer />
     </div>
   );
 }
