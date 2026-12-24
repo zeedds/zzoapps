@@ -1,0 +1,19 @@
+{
+  "name": "Calculadora de Risco Cardiovascular (PACK Brasil Adulto)",
+  "short_name": "RCV PACK",
+  "description": "Assistente guiado de avaliação e conduta de Risco Cardiovascular (PACK Brasil Adulto 2025, págs. 134–136) para Atenção Primária à Saúde.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6F3EE",
+  "theme_color": "#5C4D3C",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

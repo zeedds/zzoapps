@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Gidole", "Inter", system-ui, sans-serif;
+
+  /* Paleta terrosa/neutra de consultório — alto contraste e leitura rápida */
+  --color-canvas: #F6F3EE;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EFEAE1;
+  --color-surface-warm: #E8E0D4;
+  --color-border-subtle: #DCD3C5;
+  --color-border-strong: #B8AA96;
+
+  --color-ink: #241E18;
+  --color-ink-secondary: #564B40;
+  --color-ink-muted: #76695B;
+
+  --color-earth-900: #3E3328;
+  --color-earth-800: #4F4133;
+  --color-earth-700: #5C4D3C;
+  --color-earth-600: #725F4A;
+  --color-earth-500: #8D765D;
+  --color-earth-100: #EDE7DD;
+  --color-earth-50: #F8F5F0;
+
+  /* Cores fiéis à tabela PACK pág. 135 */
+  --color-risk-green: #6F9E3C;
+  --color-risk-green-bg: #EEF5E6;
+  --color-risk-yellow: #D9A008;
+  --color-risk-yellow-bg: #FDF7E2;
+  --color-risk-orange: #D96B14;
+  --color-risk-orange-bg: #FDF0E4;
+  --color-risk-red: #C62828;
+  --color-risk-red-bg: #FDECEC;
+  --color-risk-burgundy: #7A1228;
+  --color-risk-burgundy-bg: #F7E8EC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Evita setas excessivas nos inputs numéricos em mobile/desktop */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Foco acessível de alto contraste */
+.focus-earth:focus-visible {
+  outline: 2px solid #5C4D3C;
+  outline-offset: 2px;
+}
+
+@media print {
+  body {
+    background: #FFFFFF;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
