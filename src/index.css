@@ -4,25 +4,25 @@
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Gidole", "Inter", system-ui, sans-serif;
 
-  /* Paleta terrosa/neutra de consultório — alto contraste e leitura rápida */
-  --color-canvas: #F6F3EE;
+  /* Paleta clínica teal/azul — fiel ao estilo visual de referência */
+  --color-canvas: #E6F0F3;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #EFEAE1;
-  --color-surface-warm: #E8E0D4;
-  --color-border-subtle: #DCD3C5;
-  --color-border-strong: #B8AA96;
+  --color-surface-muted: #F1F6F8;
+  --color-surface-warm: #E2EEF2;
+  --color-border-subtle: #CFE0EC;
+  --color-border-strong: #9CBCC9;
 
-  --color-ink: #241E18;
-  --color-ink-secondary: #564B40;
-  --color-ink-muted: #76695B;
+  --color-ink: #1E293B;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
 
-  --color-earth-900: #3E3328;
-  --color-earth-800: #4F4133;
-  --color-earth-700: #5C4D3C;
-  --color-earth-600: #725F4A;
-  --color-earth-500: #8D765D;
-  --color-earth-100: #EDE7DD;
-  --color-earth-50: #F8F5F0;
+  --color-earth-900: #0C4E6E;
+  --color-earth-800: #0E7088;
+  --color-earth-700: #009EAA;
+  --color-earth-600: #179CAE;
+  --color-earth-500: #2C8DB0;
+  --color-earth-100: #D8F0F4;
+  --color-earth-50: #F0F8FA;
 
   /* Cores fiéis à tabela PACK pág. 135 */
   --color-risk-green: #6F9E3C;
@@ -45,6 +45,15 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  body {
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% 15%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 65%),
+      radial-gradient(ellipse 70% 55% at 85% 40%, rgba(206, 232, 240, 0.75) 0%, rgba(206, 232, 240, 0) 65%),
+      linear-gradient(160deg, #E8F2F5 0%, #EFF6F8 45%, #D6E7EF 100%);
+    background-attachment: fixed;
+  }
+
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
   }
@@ -62,7 +71,7 @@
 
 /* Foco acessível de alto contraste */
 .focus-earth:focus-visible {
-  outline: 2px solid #5C4D3C;
+  outline: 2px solid #009EAA;
   outline-offset: 2px;
 }
 

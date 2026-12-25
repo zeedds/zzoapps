@@ -34,11 +34,11 @@ export function ShareButton() {
     <button
       type="button"
       onClick={handleCompartilhar}
-      className="focus-earth mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-3 text-sm font-semibold text-ink shadow-xs transition hover:border-border-strong hover:bg-surface-muted active:scale-[0.99]"
+      className="focus-earth mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#009EAA] px-4 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#008995] active:scale-[0.99]"
     >
       {copiado ? (
         <>
-          <Check className="h-4 w-4 text-emerald-600" />
+          <Check className="h-4 w-4 text-white" />
           <span>Link copiado!</span>
         </>
       ) : (
