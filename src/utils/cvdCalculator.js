@@ -179,12 +179,12 @@ export function evaluateCardiovascularRisk(form) {
       headline: hasConfirmedCVD
         ? 'Alto RCV / Prevenção Secundária'
         : 'Alto RCV Automático (Prevenção Primária)',
-      subtitle: 'Não é necessário calcular pela tabela (PACK pág. 134).',
+      subtitle: 'Não é necessário calcular pela tabela.',
       patientExplanation: hasConfirmedCVD
         ? 'Por já ter diagnóstico de doença cardiovascular, o cuidado preventivo intensivo é indicado para reduzir a chance de novo infarto ou AVC.'
         : 'Por apresentar critério automático de alto risco, a chance de um IAM ou AVC nos próximos 10 anos é considerada ≥ 20% (mais de 1 em 5).',
       reassessment: '6 meses',
-      reassessmentDetail: 'Alto RCV automático / DCV confirmada: reavaliar a cada 6 meses (PACK pág. 134 e 136).',
+      reassessmentDetail: 'Alto RCV automático / DCV confirmada: reavaliar a cada 6 meses.',
       conductType: hasConfirmedCVD ? 'secondary' : 'primary_high',
       activeAutoCriteria,
       activeRiskFactors,
@@ -218,10 +218,10 @@ export function evaluateCardiovascularRisk(form) {
       percent: null,
       displayPercent: 'Alto RCV (≥ 20%)',
       headline: 'Alto RCV Automático (Diabetes > 40 anos)',
-      subtitle: 'Identificado na Etapa 2: DM + idade > 40 anos dispensa cálculo na tabela (PACK pág. 134).',
+      subtitle: 'Identificado na Etapa 2: DM + idade > 40 anos dispensa cálculo na tabela.',
       patientExplanation: 'Em pessoas com diabetes acima de 40 anos, o risco cardiovascular já é classificado como alto (≥ 20% em 10 anos, mais de 1 em 5).',
       reassessment: '6 meses',
-      reassessmentDetail: 'Alto RCV automático: reavaliar a cada 6 meses (PACK pág. 134 e 136).',
+      reassessmentDetail: 'Alto RCV automático: reavaliar a cada 6 meses.',
       conductType: 'primary_high',
       activeAutoCriteria: autoList,
       activeRiskFactors,
@@ -281,7 +281,7 @@ export function evaluateCardiovascularRisk(form) {
       externalUrl: FRAMINGHAM_30Y_URL,
       reassessment: hasAdditionalFactors ? 'Definir após Framingham' : '5 anos',
       reassessmentDetail: hasAdditionalFactors
-        ? 'Se houver ≥ 1 fator de RCV, avalie o risco global em 30 anos e maneje conforme pág. 136.'
+        ? 'Se houver ≥ 1 fator de RCV, avalie o risco global em 30 anos e maneje.'
         : 'Sem fatores de risco adicionais: não é necessário calcular. Reavaliar em 5 anos.',
       activeRiskFactors,
       lipid,
@@ -357,13 +357,13 @@ export function evaluateCardiovascularRisk(form) {
     reassessmentDetail = 'RCV < 10% sem fatores de risco adicionais: reavaliar em 5 anos.';
   } else if (percent < 10 && hasAdditionalFactors) {
     reassessment = '1 ano';
-    reassessmentDetail = 'RCV < 10% com ≥ 1 fator de risco adicional: manejar fatores (pág. 136) e reavaliar em 1 ano.';
+    reassessmentDetail = 'RCV < 10% com ≥ 1 fator de risco adicional: manejar fatores e reavaliar em 1 ano.';
   } else if (percent < 20) {
     reassessment = '1 ano';
-    reassessmentDetail = 'RCV entre 10% e < 20%: manejar fatores (pág. 136) e reavaliar em 1 ano.';
+    reassessmentDetail = 'RCV entre 10% e < 20%: manejar fatores e reavaliar em 1 ano.';
   } else {
     reassessment = '6 meses';
-    reassessmentDetail = 'RCV ≥ 20%: manejar conforme pág. 136 e reavaliar em 6 meses.';
+    reassessmentDetail = 'RCV ≥ 20%: manejar e reavaliar em 6 meses.';
   }
 
   return {
@@ -372,7 +372,7 @@ export function evaluateCardiovascularRisk(form) {
     displayPercent: `${percent}%`,
     tier,
     headline: tier.label,
-    subtitle: `Risco estimado em 10 anos — Faixa ${tier.rangeLabel} (WHO 2019 / PACK pág. 135).`,
+    subtitle: `Risco estimado em 10 anos — Faixa ${tier.rangeLabel}.`,
     patientExplanation,
     reassessment,
     reassessmentDetail,
@@ -441,11 +441,11 @@ export function buildClinicalSummary(form, result) {
   } else if (result.conductType === 'primary_high') {
     lines.push('Conduta (Prevenção 1ª — Alto RCV): Decisão compartilhada para sinvastatina 40 mg/noite. Meta: reduzir não-HDLc basal > 40%.');
   } else if (result.conductType === 'moderate') {
-    lines.push('Conduta: Aconselhamento para estilo de vida saudável e manejo dos fatores modificáveis (PACK pág. 136).');
+    lines.push('Conduta: Aconselhamento para estilo de vida saudável e manejo dos fatores modificáveis.');
   } else if (result.conductType === 'low') {
     lines.push(
       result.hasAdditionalFactors
-        ? 'Conduta: RCV < 10% com fator(es) adicional(is) — orientar estilo de vida e manejar fatores (PACK pág. 136).'
+        ? 'Conduta: RCV < 10% com fator(es) adicional(is) — orientar estilo de vida e manejar fatores de risco.'
         : 'Conduta: Manter hábitos saudáveis e reavaliar em 5 anos.'
     );
   }
