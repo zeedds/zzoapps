@@ -2,9 +2,12 @@ import { ShareButton } from './components/ShareButton';
 import { Footer } from './components/Footer';
 import { useMemo, useRef, useState } from 'react';
 import {
+  BarChart3,
   Check,
   ChevronDown,
   ChevronUp,
+  Dna,
+  Droplet,
   HeartPulse,
   RotateCcw,
   ShieldCheck,
@@ -129,20 +132,26 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const autoCriteriaIcons = {
+    dcv_confirmada: HeartPulse,
+    hf_ou_ldl190: Dna,
+    dm_maior_40: Droplet,
+  };
+
   return (
-    <div className="min-h-screen bg-canvas text-ink">
-      {/* Cabeçalho compacto */}
-      <header className="no-print sticky top-0 z-20 border-b border-border-subtle bg-canvas/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <div className="min-h-screen text-ink">
+      {/* Cabeçalho compacto em gradiente teal/azul */}
+      <header className="no-print sticky top-0 z-20 bg-gradient-to-r from-[#3CB3B6] via-[#2C8DB0] to-[#1B6FAF] text-white shadow-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-earth-700 text-white shadow-xs">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/20 text-white backdrop-blur-xs">
               <HeartPulse className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="truncate font-display text-lg font-bold leading-tight text-ink sm:text-xl">
+              <h1 className="truncate font-display text-lg font-bold leading-tight text-white sm:text-xl">
                 Calculadora de Risco Cardiovascular
               </h1>
-              <p className="truncate text-xs text-ink-secondary">
+              <p className="truncate text-xs text-white/85">
                 PACK Brasil Adulto 2025 · Atenção Primária à Saúde
               </p>
             </div>
@@ -151,7 +160,7 @@ export default function App() {
           <button
             type="button"
             onClick={handleReset}
-            className="focus-earth inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-border-subtle bg-surface px-3 py-2 text-xs font-semibold text-ink-secondary transition hover:border-border-strong hover:text-ink"
+            className="focus-earth inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/25 bg-[#009EAA] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#008995]"
             title="Limpar formulário e iniciar novo paciente"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -169,14 +178,16 @@ export default function App() {
             <section className="rounded-2xl border border-border-subtle bg-surface p-5 shadow-xs sm:p-6">
               <StepHeader
                 number="1"
+                variant="alert"
                 title="Critérios de Alto Risco Automático"
                 subtitle="Triagem rápida: se qualquer item for verdadeiro, o app pula a tabela e exibe as condutas de alto RCV."
-                badge="Pág. 134"
+                badge="Atenção"
               />
 
               <div className="space-y-2.5">
                 {AUTO_HIGH_RISK_CRITERIA.map((item) => {
                   const checked = form.autoHighRisk[item.id];
+                  const Icon = autoCriteriaIcons[item.id] || HeartPulse;
                   return (
                     <button
                       key={item.id}
@@ -185,23 +196,27 @@ export default function App() {
                       aria-pressed={checked}
                       className={`focus-earth flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition ${
                         checked
-                          ? 'border-[#C62828] bg-[#FDF1F1]'
-                          : 'border-border-subtle bg-earth-50/60 hover:border-border-strong hover:bg-surface-muted/70'
+                          ? 'border-[#B8D9BA] bg-[#EDF4ED]'
+                          : 'border-border-subtle bg-white hover:border-border-strong hover:bg-surface-muted/70'
                       }`}
                     >
                       <span
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition ${
+                        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition ${
                           checked
-                            ? 'border-[#C62828] bg-[#C62828] text-white'
-                            : 'border-border-strong bg-surface'
+                            ? 'border-[#34A853] bg-[#D9F2DE] text-[#237A3F]'
+                            : 'border-[#C5D8E5] bg-[#F4F9FC] text-[#2C8DB0]'
                         }`}
                       >
-                        {checked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                        {checked ? (
+                          <Check className="h-3.5 w-3.5 stroke-[3]" />
+                        ) : (
+                          <Icon className="h-3.5 w-3.5" />
+                        )}
                       </span>
                       <span className="min-w-0">
                         <span
                           className={`block text-sm font-semibold leading-snug ${
-                            checked ? 'text-[#7A1616]' : 'text-ink'
+                            checked ? 'text-[#1E3A2A]' : 'text-ink'
                           }`}
                         >
                           {item.title}
@@ -230,6 +245,8 @@ export default function App() {
               <section className="rounded-2xl border border-border-subtle bg-surface p-5 shadow-xs sm:p-6">
                 <StepHeader
                   number="2"
+                  variant="data"
+                  icon={<BarChart3 className="h-4 w-4" />}
                   title="Dados para o Cálculo na Tabela"
                   subtitle="Preencha os parâmetros abaixo para estimar o risco cardiovascular em 10 anos."
                   badge="Pág. 135"
